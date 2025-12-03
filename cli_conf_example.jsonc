@@ -1,0 +1,49 @@
+{
+    "log": {
+        "loglevel": "warning"
+    },
+    "inbounds": [
+        {
+            "port": 10800,
+            "listen": "127.0.0.1",
+            "protocol": "socks",
+            "settings": {
+                "udp": true
+            }
+        }
+    ],
+    "outbounds": [
+        {
+            "protocol": "vless",
+            "settings": {
+                "vnext": [
+                    {
+                        "address": "webvpn.xxxxx.edu.cn", // 此处填写你使用的 webvpn 的域名
+                        "port": 443,
+                        "users": [
+                            {
+                                "id": "xxxx", // 与服务端一致
+                                "encryption": "xxxx" // 与服务端对应
+                            }
+                        ]
+                    }
+                ]
+            },
+            "streamSettings": {
+                "network": "ws",
+                "security": "tls",
+                "tlsSettings": {
+                    "allowInsecure": false,
+                    "fingerprint": "chrome"
+                },
+                "wsSettings": {
+                    "host": "webvpn.xxxxx.edu.cn", // 此处填写你使用的 webvpn 的域名
+                    "path": "/ws-80/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", // 填写 webvpn 转换后的 path
+                    "headers": {
+                        "Cookie": "wengine_vpn_ticketwebvpn_xxxxx_edu_cn=xxxx" // 填写获取的 Cookie 信息
+                    }
+                }
+            }
+        }
+    ]
+}

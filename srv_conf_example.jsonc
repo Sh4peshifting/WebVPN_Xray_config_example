@@ -1,0 +1,42 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "inbounds": [
+    {
+      "listen": "0.0.0.0",
+      "port": 80, // 可根据实际情况更换端口
+      "protocol": "vless",
+      "settings": {
+        "clients": [
+          {
+            "id": "xxxx" // 长度为 1-30 字节的任意字符串，或执行 xray uuid 生成
+          }
+        ],
+        "decryption": "xxxx" // VLESS 加密设置，禁用需显式设置为 "none"。可使用 ./xray vlessenc 自动生成该字段
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "none",
+        "wsSettings": {
+          "host": "",
+          "path": ""
+        }
+      },
+      "sniffing": {
+        "enabled": true,
+        "destOverride": [
+          "http",
+          "tls",
+          "quic"
+        ],
+        "metadataOnly": false
+      }
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "freedom"
+    }
+  ]
+}
